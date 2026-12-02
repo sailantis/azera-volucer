@@ -14,4 +14,11 @@
             <directory>src</directory>
         </include>
     </source>
+    <php>
+        <!-- `PlainErrorHandler` returns diagnostic bodies when `display_errors`
+             is on, and the developer php.ini usually leaves it on. That would
+             make the 500-boundary assertions depend on the host's configuration,
+             so pin the production value the tests describe. -->
+        <ini name="display_errors" value="0"/>
+    </php>
 </phpunit>

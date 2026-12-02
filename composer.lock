@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d2b6358aee8293feef0fb18ab753d383",
+    "content-hash": "e228fde9f3120d9c3ae0bd8d19bab979",
     "packages": [
         {
             "name": "psr/event-dispatcher",
@@ -159,11 +159,17 @@
         },
         {
             "name": "sailantis/azera-framework",
-            "version": "dev-main",
+            "version": "v0.7.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/sailantis/azera-framework.git",
+                "reference": "4005c1f98c5972a87b1d78d5eb503e246f6a1cf9"
+            },
             "dist": {
-                "type": "path",
-                "url": "../azera-framework",
-                "reference": "424547e426040521253b34ca19f12a17aa94e4cb"
+                "type": "zip",
+                "url": "https://api.github.com/repos/sailantis/azera-framework/zipball/4005c1f98c5972a87b1d78d5eb503e246f6a1cf9",
+                "reference": "4005c1f98c5972a87b1d78d5eb503e246f6a1cf9",
+                "shasum": ""
             },
             "require": {
                 "ext-mbstring": "*",
@@ -172,7 +178,7 @@
                 "psr/event-dispatcher": "^1.0",
                 "psr/log": "^3.0",
                 "psr/simple-cache": "^3.0",
-                "sailantis/clarity-engine": "dev-main || ^0.4"
+                "sailantis/clarity-engine": "dev-main || ^0.7"
             },
             "require-dev": {
                 "illuminate/view": "^10.49",
@@ -197,19 +203,7 @@
                     "Azera\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "Azera\\Tests\\": "tests/"
-                }
-            },
-            "scripts": {
-                "test": [
-                    "phpunit"
-                ],
-                "bench:metadata-l2": [
-                    "php benchmarks/metadata-l2-cache.php"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -234,17 +228,21 @@
                 "issues": "https://github.com/sailantis/azera-framework/issues",
                 "source": "https://github.com/sailantis/azera-framework"
             },
-            "transport-options": {
-                "relative": true
-            }
+            "time": "2026-12-02T04:06:34+00:00"
         },
         {
             "name": "sailantis/clarity-engine",
-            "version": "dev-main",
+            "version": "v0.7.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/sailantis/clarity-engine.git",
+                "reference": "ff534a1fbc793197d034cc35d727edca69b7bfe6"
+            },
             "dist": {
-                "type": "path",
-                "url": "../clarity-engine",
-                "reference": "2caccda5849925004580c1d94677a9a27a7e28ca"
+                "type": "zip",
+                "url": "https://api.github.com/repos/sailantis/clarity-engine/zipball/ff534a1fbc793197d034cc35d727edca69b7bfe6",
+                "reference": "ff534a1fbc793197d034cc35d727edca69b7bfe6",
+                "shasum": ""
             },
             "require": {
                 "ext-mbstring": "*",
@@ -264,16 +262,7 @@
                     "Clarity\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "Clarity\\Tests\\": "tests/"
-                }
-            },
-            "scripts": {
-                "test": [
-                    "phpunit"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -296,17 +285,21 @@
                 "issues": "https://github.com/sailantis/clarity-engine/issues",
                 "source": "https://github.com/sailantis/clarity-engine"
             },
-            "transport-options": {
-                "relative": true
-            }
+            "time": "2026-12-02T03:59:54+00:00"
         },
         {
             "name": "sailantis/volucer-worker",
-            "version": "dev-main",
+            "version": "v0.4.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/sailantis/volucer-php-sdk.git",
+                "reference": "b7dde7c7bdaee154453aabea02361b3b9187aa61"
+            },
             "dist": {
-                "type": "path",
-                "url": "../volucer-php-sdk",
-                "reference": "eb05fb47fa18fc02542274a812a1c8e8cd06041f"
+                "type": "zip",
+                "url": "https://api.github.com/repos/sailantis/volucer-php-sdk/zipball/b7dde7c7bdaee154453aabea02361b3b9187aa61",
+                "reference": "b7dde7c7bdaee154453aabea02361b3b9187aa61",
+                "shasum": ""
             },
             "require": {
                 "ext-hash": "*",
@@ -324,16 +317,7 @@
                     "Volucer\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "Volucer\\Tests\\": "tests/"
-                }
-            },
-            "scripts": {
-                "test": [
-                    "php tests/run.php"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -349,9 +333,7 @@
                 "issues": "https://github.com/sailantis/volucer-php-sdk/issues",
                 "source": "https://github.com/sailantis/volucer-php-sdk"
             },
-            "transport-options": {
-                "relative": true
-            }
+            "time": "2026-11-16T00:53:37+00:00"
         }
     ],
     "packages-dev": [
