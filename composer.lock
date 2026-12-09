@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b7be30a4967c22bb6bfd9c5d26387870",
+    "content-hash": "5fb7b29e492f67ea3af35b238a3d3d30",
     "packages": [
         {
             "name": "psr/event-dispatcher",
@@ -289,21 +289,30 @@
         },
         {
             "name": "sailantis/volucer-worker",
-            "version": "0.6.0",
+            "version": "v0.6.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/sailantis/volucer-php-sdk.git",
+                "reference": "6bc4f8323f315c1d01129f0398fa3bc7f15b6666"
+            },
             "dist": {
-                "type": "path",
-                "url": "../volucer-php-sdk",
-                "reference": "d2019ec1cce476834887da05646555efc0335713"
+                "type": "zip",
+                "url": "https://api.github.com/repos/sailantis/volucer-php-sdk/zipball/6bc4f8323f315c1d01129f0398fa3bc7f15b6666",
+                "reference": "6bc4f8323f315c1d01129f0398fa3bc7f15b6666",
+                "shasum": ""
             },
             "require": {
                 "ext-hash": "*",
                 "ext-json": "*",
                 "php": ">=8.2"
             },
+            "require-dev": {
+                "google/protobuf": "^4.31 || ^5.0"
+            },
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "0.6.x-dev"
+                    "dev-main": "0.7.x-dev"
                 }
             },
             "autoload": {
@@ -311,16 +320,7 @@
                     "Volucer\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "Volucer\\Tests\\": "tests/"
-                }
-            },
-            "scripts": {
-                "test": [
-                    "php tests/run.php"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -336,9 +336,7 @@
                 "issues": "https://github.com/sailantis/volucer-php-sdk/issues",
                 "source": "https://github.com/sailantis/volucer-php-sdk"
             },
-            "transport-options": {
-                "relative": true
-            }
+            "time": "2026-12-09T01:11:08+00:00"
         }
     ],
     "packages-dev": [

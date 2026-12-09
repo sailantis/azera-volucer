@@ -6,7 +6,7 @@
     "repositories": [
         { "type": "path", "url": "../azera-framework", "canonical": false },
         { "type": "path", "url": "../clarity-engine", "canonical": false },
-        { "type": "path", "url": "../volucer-php-sdk", "canonical": false, "options": { "versions": { "sailantis/volucer-worker": "0.6.0" } } }
+        { "type": "path", "url": "../volucer-php-sdk", "canonical": false }
     ],
     "require": {
         "php": ">=8.2",
@@ -43,7 +43,7 @@
     ],
     "extra": {
         "branch-alias": {
-            "dev-main": "0.4.x-dev"
+            "dev-main": "0.8.x-dev"
         }
     },
     "config": {
