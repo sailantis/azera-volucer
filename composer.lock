@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e228fde9f3120d9c3ae0bd8d19bab979",
+    "content-hash": "b7be30a4967c22bb6bfd9c5d26387870",
     "packages": [
         {
             "name": "psr/event-dispatcher",
@@ -289,17 +289,11 @@
         },
         {
             "name": "sailantis/volucer-worker",
-            "version": "v0.4.2",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/sailantis/volucer-php-sdk.git",
-                "reference": "b7dde7c7bdaee154453aabea02361b3b9187aa61"
-            },
+            "version": "0.6.0",
             "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/sailantis/volucer-php-sdk/zipball/b7dde7c7bdaee154453aabea02361b3b9187aa61",
-                "reference": "b7dde7c7bdaee154453aabea02361b3b9187aa61",
-                "shasum": ""
+                "type": "path",
+                "url": "../volucer-php-sdk",
+                "reference": "d2019ec1cce476834887da05646555efc0335713"
             },
             "require": {
                 "ext-hash": "*",
@@ -309,7 +303,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "0.4.x-dev"
+                    "dev-main": "0.6.x-dev"
                 }
             },
             "autoload": {
@@ -317,7 +311,16 @@
                     "Volucer\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "autoload-dev": {
+                "psr-4": {
+                    "Volucer\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "php tests/run.php"
+                ]
+            },
             "license": [
                 "MIT"
             ],
@@ -333,10 +336,56 @@
                 "issues": "https://github.com/sailantis/volucer-php-sdk/issues",
                 "source": "https://github.com/sailantis/volucer-php-sdk"
             },
-            "time": "2026-11-16T00:53:37+00:00"
+            "transport-options": {
+                "relative": true
+            }
         }
     ],
     "packages-dev": [
+        {
+            "name": "google/protobuf",
+            "version": "v5.36.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/protocolbuffers/protobuf-php.git",
+                "reference": "020bc8e831611869ac387ddd38fbbadd78d15195"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/protocolbuffers/protobuf-php/zipball/020bc8e831611869ac387ddd38fbbadd78d15195",
+                "reference": "020bc8e831611869ac387ddd38fbbadd78d15195",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.2.0"
+            },
+            "require-dev": {
+                "phpunit/phpunit": ">=11.5.50 <12.0.0"
+            },
+            "suggest": {
+                "ext-bcmath": "Need to support JSON deserialization"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Google\\Protobuf\\": "src/Google/Protobuf",
+                    "GPBMetadata\\Google\\Protobuf\\": "src/GPBMetadata/Google/Protobuf"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "description": "proto library for PHP",
+            "homepage": "https://developers.google.com/protocol-buffers/",
+            "keywords": [
+                "proto"
+            ],
+            "support": {
+                "source": "https://github.com/protocolbuffers/protobuf-php/tree/v5.36.2"
+            },
+            "time": "2026-09-17T15:56:42+00:00"
+        },
         {
             "name": "myclabs/deep-copy",
             "version": "1.14.0",

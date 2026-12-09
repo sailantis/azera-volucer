@@ -7,6 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **gRPC services.** The same Volucer worker handles HTTP and gRPC, distinguishing
+  calls by `content-type`. Register services in the project-root `grpc-services.php`;
+  handlers use public methods with the signature
+  `(Volucer\Grpc\Context $ctx, Req $in): Reply`, where `Req` and `Reply` are
+  protoc-generated message classes. The SDK handles framing, message parsing, and
+  mapping exceptions to `grpc-status` and `grpc-message` trailers.
+  `VolucerHttpWorker` accepts an optional fifth `VolucerGrpcWorker` argument, which
+  `azera-worker.php` configures automatically from `grpc-services.php`.
+- **`google/protobuf` is suggested, not required.** It is needed only for message
+  classes used by gRPC handlers, so HTTP-only applications need no additional
+  dependency. Handlers with unavailable message classes are not registered as RPC
+  methods; services without valid methods are rejected with an error naming the
+  missing package.
+
+### Changed
+
+- `VolucerHttpWorker::run()` registers the supplied gRPC handler before starting
+  the loop.
+- **The gRPC protocol layer now resides in `sailantis/volucer-worker`
+  (`Volucer\Grpc\…`).** Its `ServiceDispatcher` handles registration, protobuf
+  binding, framing, and status mapping. This package provides Azera integration:
+  `GrpcDispatcher::create()` connects it to `AppContext` and the logger, `Service`
+  is the handler base class, and `ServiceRegistry` loads `grpc-services.php`.
+  Replace this package's removed `RpcDispatcher`, `Context`, `MessageFramer`,
+  `ServiceMethod`, `Status`, and `GrpcStatusException` with their
+  `Volucer\Grpc\…` equivalents. Requires `sailantis/volucer-worker` `^0.6`.
+
 ## [0.7.0] - 2026-12-02
 
 ### Changed

@@ -1,20 +1,24 @@
 {
     "name": "sailantis/azera-volucer",
-    "description": "Application-server adapter that lets Azera run on volucer. Serves HTTP from persistent PHP workers that reuse the Azera AppContext DI container, Router, Dispatcher and middleware pipeline.",
+    "description": "Application-server adapter that lets Azera run on volucer. Serves HTTP and gRPC from persistent PHP workers that reuse the Azera AppContext DI container, Router, Dispatcher and middleware pipeline.",
     "type": "library",
     "license": "MIT",
     "repositories": [
         { "type": "path", "url": "../azera-framework", "canonical": false },
         { "type": "path", "url": "../clarity-engine", "canonical": false },
-        { "type": "path", "url": "../volucer-php-sdk", "canonical": false }
+        { "type": "path", "url": "../volucer-php-sdk", "canonical": false, "options": { "versions": { "sailantis/volucer-worker": "0.6.0" } } }
     ],
     "require": {
         "php": ">=8.2",
         "sailantis/azera-framework": "^0.7 || dev-main",
-        "sailantis/volucer-worker": "^0.4.1 || dev-main"
+        "sailantis/volucer-worker": "^0.6.0 || dev-main"
     },
     "require-dev": {
+        "google/protobuf": "^4.31 || ^5.0",
         "phpunit/phpunit": "^10.5"
+    },
+    "suggest": {
+        "google/protobuf": "Needed to serve gRPC: a handler's request and reply classes are protoc-generated messages"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,

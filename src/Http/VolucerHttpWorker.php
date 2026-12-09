@@ -11,6 +11,7 @@ use Azera\Core\NotFoundHandlerInterface;
 use Azera\Core\Router;
 use Azera\Http\Request as AzeraRequest;
 use Volucer\Session;
+use Azera\Volucer\Grpc\VolucerGrpcWorker;
 use Azera\Volucer\Http\Adapter\VolucerToAzeraRequest;
 use Clarity\Debug\DumpHaltException;
 use Volucer\Request as VolucerRequest;
@@ -50,17 +51,29 @@ final class VolucerHttpWorker
      */
     private Session $session;
 
+    private Kernel $kernel;
+
     /**
      * @param NotFoundHandlerInterface|null $notFoundHandler Overrides the context's 404
      *        policy. An application normally registers one on the context instead.
+     * @param VolucerGrpcWorker|null $grpc Serves gRPC calls from the same process. Volucer
+     *        distinguishes the two protocols by content type, so one loop serves both and
+     *        this only decides who answers a call.
      */
     public function __construct(
         private readonly AppContext $context,
         private readonly Router $router,
         private readonly Dispatcher $dispatcher,
         private readonly ?NotFoundHandlerInterface $notFoundHandler = null,
+        private readonly ?VolucerGrpcWorker $grpc = null,
     ) {
         $this->session = new Session();
+        $this->kernel = new Kernel(
+            context: $this->context,
+            router: $this->router,
+            dispatcher: $this->dispatcher,
+            notFound: $this->notFoundHandler,
+        );
     }
 
     /**
@@ -69,6 +82,11 @@ final class VolucerHttpWorker
     public function run(?Worker $worker = null): void
     {
         $worker ??= Worker::create();
+
+        // Registered before the loop starts. A gRPC call is identified by its
+        // content type, so one process serves both protocols and this only
+        // decides who answers a call.
+        $this->grpc?->register($worker);
 
         $worker->run(function (VolucerRequest $request, Worker $worker): VolucerResponse {
             try {
@@ -111,26 +129,13 @@ final class VolucerHttpWorker
      */
     public function dispatch(VolucerRequest $request): VolucerResponse
     {
-        $azeraRequest = VolucerToAzeraRequest::convert($request);
-
-        // The framework's request() reads this out of the container. Setting it
-        // on every request is not decoration: `clearRequestScope()` only clears
-        // the resolved-instance cache, so an object left in the definitions map
-        // would otherwise be handed to the next request as well.
-        $this->context->set(AzeraRequest::class, $azeraRequest);
-
-        // Adopt the client's session before the application runs, so the
-        // session middleware finds `$_COOKIE` the way it would under FPM.
-        $_COOKIE = $request->cookies();
-        $this->session->beginWithCookies($_COOKIE);
+        $this->session->begin($request);
 
         // The Kernel owns routing, the 404/405 distinction, the application's
-        // 404 policy and the error boundary, so this worker and the FPM entry
-        // point answer the same request the same way. Anything that escapes here
-        // is a failure of the worker itself, and run() still catches it so one bad
-        // request cannot take the process down.
-        $response = (new Kernel($this->context, $this->router, $this->dispatcher, $this->notFoundHandler))
-            ->handle($azeraRequest);
+        // 404 policy and the error boundary.
+        $response = $this->kernel->handle(
+            VolucerToAzeraRequest::convert($request)
+        );
 
         return new VolucerResponse(
             $response->getStatus(),

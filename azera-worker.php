@@ -34,6 +34,8 @@ declare(strict_types=1);
  * worker, rather than each entry point carrying its own copy.
  */
 
+use Azera\Volucer\Grpc\ServiceRegistry;
+use Azera\Volucer\Grpc\VolucerGrpcWorker;
 use Azera\Volucer\Http\VolucerHttpWorker;
 use Azera\Volucer\WorkerBootstrap;
 
@@ -80,12 +82,22 @@ if (is_file($customise)) {
 }
 
 // ---------------------------------------------------------------------------
-// 3. Serve until the server closes the pipe
+// 3. Serve HTTP and gRPC from the same process
+//
+// Volucer tells the two apart by content type, so both handlers are registered
+// and the HTTP loop owns the read side. gRPC services come from the project's
+// `grpc-services.php`; an application that has none still works, and every call
+// is then answered `UNIMPLEMENTED`.
+//
+// The backend must also be told which services it may serve — `grpc_services`,
+// `grpc_proto` or `grpc_serve_any` in the backend's table — or Volucer refuses
+// the call before a worker is involved.
 // ---------------------------------------------------------------------------
 $worker = new VolucerHttpWorker(
     $context,
     $context->router(),
     $context->dispatcher(),
+    grpc: new VolucerGrpcWorker($context, ServiceRegistry::load($context, $projectRoot)),
 );
 
 $worker->run();
