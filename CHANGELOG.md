@@ -5,6 +5,16 @@ All notable changes to `sailantis/azera-volucer` are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **`ServiceRegistry` uses the SDK's registration loader.** It delegates loading of the
+  project-root `grpc-services.php` to `Volucer\Grpc\ServiceRegistry`, allowing all four adapters
+  to share the same implementation. The Azera adapter continues to configure its dispatcher with
+  `AppContext` and the logger.
+- Requires `sailantis/volucer-worker` `^0.7`, which provides `Volucer\Grpc\ServiceRegistry`.
+
 ## [0.8.0] - 2026-12-09
 
 ### Added
